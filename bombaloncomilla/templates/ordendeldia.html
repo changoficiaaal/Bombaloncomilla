@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Orden del Día - Bomba Loncomilla{% endblock %}
+
+{% block content %}
+<div class="seccion-noticias">
+    <h2>Orden del Día</h2>
+    <p>Consulta las órdenes oficiales emitidas por la Primera Compañía de Bomberos.</p>
+
+    <div class="noticias-container">
+        {% for doc in documentos %}
+        <div class="noticia-card" itemscope itemtype="https://schema.org/Article">
+            <div class="info">
+                <h3 itemprop="headline">{{ doc.titulo }}</h3>
+                <p><time datetime="{{ doc.fecha.isoformat() }}" itemprop="datePublished">{{ doc.fecha.strftime('%d/%m/%Y') }}</time></p>
+                <p itemprop="description">{{ doc.descripcion[:150] }}...</p>
+                <div class="acciones">
+                    <a href="/documentos/{{ doc.id }}/pdf" target="_blank" class="btn btn-primary" itemprop="url">Ver PDF</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

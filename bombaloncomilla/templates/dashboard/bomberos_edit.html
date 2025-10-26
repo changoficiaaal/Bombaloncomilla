@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Editar Bombero - Bomba Loncomilla{% endblock %}
+
+{% block content %}
+<div class="seccion-noticias">
+    <h2>Editar Bombero</h2>
+    
+    <form action="/dashboard/bomberos/edit/{{ bombero.id }}" method="POST" enctype="multipart/form-data" aria-label="Formulario de edición de bombero">
+        <input type="text" name="nombre" value="{{ bombero.nombre }}" required style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border-radius: 5px; border: 1px solid #ccc;" aria-label="Nombre del bombero"/><br><br>
+        
+        <input type="text" name="apellido" value="{{ bombero.apellido }}" required style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border-radius: 5px; border: 1px solid #ccc;" aria-label="Apellido del bombero"/><br><br>
+        
+        <input type="text" name="cargo" value="{{ bombero.cargo }}" required style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border-radius: 5px; border: 1px solid #ccc;" aria-label="Cargo del bombero"/><br><br>
+        
+        <input type="number" name="orden" value="{{ bombero.orden }}" required style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border-radius: 5px; border: 1px solid #ccc;" aria-label="Orden del bombero"/><br><br>
+        
+        <div class="imagen-container">
+            <h3>Foto del Bombero</h3>
+            <p>Imagen actual:</p>
+            {% if bombero.foto_url %}
+                <img src="/{{ bombero.foto_url }}" alt="{{ bombero.nombre }}" style="max-width: 200px; height: auto; border-radius: 10px;" loading="lazy" />
+            {% else %}
+                <p>No hay imagen actual</p>
+            {% endif %}
+            <p>Selecciona una nueva imagen:</p>
+            <input type="file" name="foto_url" accept="image/*" style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border-radius: 5px; border: 1px solid #ccc;" aria-label="Nueva foto del bombero"/><br><br>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Actualizar Bombero</button>
+        <a href="/dashboard/bomberos" class="btn btn-danger">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

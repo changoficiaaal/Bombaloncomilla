@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Gestionar Bomberos - Bomba Loncomilla{% endblock %}
+
+{% block content %}
+<div class="seccion-noticias">
+    <h2>Gestionar Bomberos</h2>
+    <a href="/api/bomberos/add" class="btn">Agregar Bombero</a>
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Cargo</th>
+                <th>Orden</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for bombero in bomberos %}
+            <tr>
+                <td>{{ bombero.nombre }} {{ bombero.apellido }}</td>
+                <td>{{ bombero.cargo }}</td>
+                <td>{{ bombero.orden }}</td>
+                <td>
+                    <a href="/api/bomberos/delete/{{ bombero.id }}">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

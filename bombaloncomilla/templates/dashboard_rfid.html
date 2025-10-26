@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Gestionar RFID - Bomba Loncomilla{% endblock %}
+
+{% block content %}
+<div class="seccion-noticias">
+    <h2>Gestionar RFID</h2>
+    <a href="/api/rfid/add" class="btn">Agregar RFID</a>
+    <table>
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Nombre</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for rfid in rfid_tags %}
+            <tr>
+                <td>{{ rfid.codigo }}</td>
+                <td>{{ rfid.nombre }}</td>
+                <td>{{ 'Activo' if rfid.activo else 'Inactivo' }}</td>
+                <td>
+                    <a href="/api/rfid/delete/{{ rfid.id }}">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

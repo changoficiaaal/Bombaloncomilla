@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Contacto - Bomba Loncomilla{% endblock %}
+
+{% block content %}
+<div class="seccion-noticias">
+    <h2>Contacto</h2>
+    <form action="/submit-contact" method="POST" aria-label="Formulario de contacto">
+        <input type="text" name="nombre" placeholder="Nombre" required style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border-radius: 5px; border: 1px solid #ccc;" aria-label="Nombre"/><br><br>
+        <input type="email" name="email" placeholder="Email" required style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border-radius: 5px; border: 1px solid #ccc;" aria-label="Email"/><br><br>
+        <textarea name="mensaje" placeholder="Tu mensaje" required style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border-radius: 5px; border: 1px solid #ccc; height: 120px;" aria-label="Mensaje"></textarea><br><br>
+        <button type="submit" class="btn" style="width: 100%;">Enviar</button>
+    </form>
+
+    <h2 style="margin-top: 2rem;">Donaciones</h2>
+    <p>Las donaciones ayudan a mantener nuestro equipo operativo y a mejorar nuestras capacidades de respuesta.</p>
+    <p><strong>¿Cómo se usan las donaciones?</strong></p>
+    <ul style="text-align: left; margin: 1rem 0;">
+        <li>Compra de equipos de protección</li>
+        <li>Mantenimiento de vehículos</li>
+        <li>Capacitación continua</li>
+        <li>Compras de materiales de emergencia</li>
+    </ul>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Gestionar Documentos - Bomba Loncomilla{% endblock %}
+
+{% block content %}
+<div class="seccion-noticias">
+    <h2>Gestionar Documentos</h2>
+    <a href="/api/documentos/add" class="btn">Agregar Documento</a>
+    <table>
+        <thead>
+            <tr>
+                <th>Título</th>
+                <th>Fecha</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for doc in documentos %}
+            <tr>
+                <td>{{ doc.titulo }}</td>
+                <td>{{ doc.fecha }}</td>
+                <td>
+                    <a href="{{ doc.arquivo_pdf }}">Descargar</a>
+                    <a href="/api/documentos/delete/{{ doc.id }}">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

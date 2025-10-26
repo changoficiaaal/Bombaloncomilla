@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>{% block title %}Bomba Loncomilla{% endblock %}</title>
+    
+    <!-- Meta tags SEO -->
+    <meta name="description" content="Bomba Loncomilla - Servicio de Bomberos de San Javier de Loncomilla">
+    <meta name="keywords" content="bomberos, loncomilla, san javier, emergencias, rescate">
+    <meta name="author" content="Bomba Loncomilla">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Bomba Loncomilla">
+    <meta property="og:description" content="Servicio de Bomberos de San Javier de Loncomilla">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="http://localhost:8000/">
+    <meta property="og:image" content="/static/images/logo.png">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bomba Loncomilla">
+    <meta name="twitter:description" content="Servicio de Bomberos de San Javier de Loncomilla">
+    <meta name="twitter:image" content="/static/images/logo.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="/static/images/favicon.ico" type="image/x-icon">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Bomba Loncomilla",
+      "url": "http://localhost:8000/",
+      "logo": "http://localhost:8000/static/images/logo.png",
+      "sameAs": [
+        "https://www.facebook.com/bombaloncomilla",
+        "https://www.instagram.com/bombaloncomilla"
+      ]
+    }
+    </script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="{{ url_for('static', path='images/logo.png') }}" alt="Logo Bomba Loncomilla" />
+            </div>
+            <div class="menu-toggle" onclick="toggleMenu()" aria-label="Menú">
+                <i class="fas fa-bars"></i>
+                <span class="menu-text">Menú</span>
+            </div>
+            <!-- Menú de navegación -->
+            <nav id="navbar" role="navigation" aria-label="Menú principal">
+                <ul>
+                    <li><a href="/" {% if request.path == '/' %}class="active"{% endif %}><i class="fas fa-home"></i> INICIO</a></li>
+                    <li><a href="/nosotros" {% if request.path == '/nosotros' %}class="active"{% endif %}><i class="fas fa-info-circle"></i> NOSOTROS</a></li>
+                    <li><a href="/noticias" {% if request.path == '/noticias' %}class="active"{% endif %}><i class="fas fa-newspaper"></i> NOTICIAS</a></li>
+                    <li><a href="/bomberos" {% if request.path == '/bomberos' %}class="active"{% endif %}><i class="fas fa-user-friends"></i> BOMBEROS</a></li>
+                    <li><a href="/ordendeldia" {% if request.path == '/ordendeldia' %}class="active"{% endif %}><i class="fas fa-file-alt"></i> ORDEN DEL DÍA</a></li>
+                    <li><a href="/contacto" {% if request.path == '/contacto' %}class="active"{% endif %}><i class="fas fa-envelope"></i> CONTACTO</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="logo">
+                <div class="num">132</div>
+            </div>
+            <div class="social-icons" role="region" aria-label="Redes sociales">
+                <a href="#" title="Instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" title="Facebook" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="#" title="WhatsApp" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <p>Contacto: bomberos.loncomilla@gmail.com | Tel: +56 9 XXXXX XXXX</p>
+            <a href="/acceder" class="btn-acceder" aria-label="Acceder al panel">Acceder</a>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', path='js/script.js') }}"></script>
+</body>
+</html>

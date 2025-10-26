@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Bomba Loncomilla{% endblock %}
+
+{% block content %}
+<div class="seccion-noticias">
+    <h2>Dashboard Administrador</h2>
+    <p style="text-align: center; margin-bottom: 1rem;">Bienvenido, {{ user.username }}!</p>
+    
+    <div class="menu-dashboard">
+        <a href="/dashboard/noticias" class="btn btn-primary">Gestionar Noticias</a>
+        <a href="/dashboard/bomberos" class="btn btn-primary">Gestionar Bomberos</a>
+        <a href="/dashboard/documentos" class="btn btn-primary">Gestionar Documentos</a>
+        <a href="/dashboard/usuarios" class="btn btn-primary">Registrar Usuarios</a>
+        <a href="/dashboard/rfid" class="btn btn-primary">Gestionar RFID</a>
+        <a href="/logout" class="btn btn-danger">Cerrar Sesión</a>
+    </div>
+</div>
+{% endblock %}

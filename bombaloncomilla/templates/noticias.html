@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block title %}Noticias - Bomba Loncomilla{% endblock %}
+
+{% block content %}
+<div class="seccion-noticias">
+    <h2>Noticias Bomba Loncomilla</h2>
+    
+    <div class="noticias-container">
+        {% for noticia in noticias %}
+        <div class="noticia-card" itemscope itemtype="https://schema.org/NewsArticle">
+            <!-- Mostrar primera imagen si existe -->
+            {% if noticia.imagenes_urls and noticia.imagenes_urls != "[]" and noticia.imagenes_urls != "" %}
+                {% set primera_imagen = noticia.imagenes_urls.split(',')[0].replace('[', '').replace(']', '').replace('"', '') %}
+                {% if primera_imagen %}
+                    {% if primera_imagen.startswith('uploads/') %}
+                        <img src="/{{ primera_imagen }}" alt="{{ noticia.titulo }}" itemprop="image" loading="lazy" />
+                    {% else %}
+                        <img src="{{ primera_imagen }}" alt="{{ noticia.titulo }}" itemprop="image" loading="lazy" />
+                    {% endif %}
+                {% endif %}
+            {% endif %}
+            
+            <div class="info">
+                <h3 itemprop="headline">{{ noticia.titulo }}</h3>
+                <p><time datetime="{{ noticia.fecha.isoformat() }}" itemprop="datePublished">{{ noticia.fecha.strftime('%d/%m/%Y') }}</time></p>
+                <p itemprop="description">{{ noticia.descripcion_breve }}</p>
+                <a href="/noticia/{{ noticia.id }}" class="btn" itemprop="url">Leer más</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+{% block extra_css %}
+
+<style>
+.seccion-noticias {
+    padding: 2rem 1rem;
+    text-align: center;
+}
+
+.seccion-noticias h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    display: inline-block;
+    color: #000;
+    font-weight: 700;
+}
+
+.seccion-noticias h2::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 6px;
+    background-color: #e63900;
+    border-radius: 3px;
+}
+
+.noticias-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+.noticia-card {
+    background: white;
+    border: 2px solid #e63900;
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 1rem auto;
+    max-width: 100%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    width: 100%;
+    max-width: 350px;
+}
+
+.noticia-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.noticia-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.noticia-card .info {
+    background: #e63900;
+    color: white;
+    padding: 1rem;
+    text-align: left;
+}
+
+.noticia-card .info h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: white;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.noticia-card .info p {
+    margin-bottom: 0.5rem;
+    font-size: 0.85rem;
+    color: #fff;
+}
+
+.noticia-card .btn {
+    display: inline-block;
+    background: white;
+    color: #e63900;
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 0.5rem;
+    transition: all 0.3s;
+    border: 2px solid #e63900;
+    font-size: 0.9rem;
+    width: 100%;
+    text-align: center;
+}
+
+.noticia-card .btn:hover {
+    background: #f5f5f5;
+    transform: scale(1.02);
+    color: #c52a00;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .seccion-noticias {
+        padding: 1.5rem 0.5rem;
+    }
+    
+    .seccion-noticias h2 {
+        font-size: 1.5rem;
+    }
+    
+    .noticias-container {
+        gap: 1rem;
+    }
+    
+    .noticia-card {
+        max-width: 100%;
+        margin: 0.5rem auto;
+    }
+    
+    .noticia-card img {
+        height: 160px;
+    }
+}
+</style>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Bomberos - Bomba Loncomilla{% endblock %}
+
+{% block content %}
+<div class="seccion-noticias">
+    <h2>Nuestros Bomberos</h2>
+    <p>Cantidad de bomberos activos: {{ bomberos|length }}</p>
+    <div class="noticias-container">
+        {% for bombero in bomberos %}
+        <div class="noticia-card" itemscope itemtype="https://schema.org/Person">
+            <!-- Mostrar imagen del bombero si existe -->
+            {% if bombero.foto_url %}
+                <img src="/{{ bombero.foto_url }}" alt="{{ bombero.nombre }}" itemprop="image" loading="lazy" />
+            {% else %}
+                <img src="/static/images/default.jpg" alt="Bombero" itemprop="image" loading="lazy" />
+            {% endif %}
+            <div class="info">
+                <h3 itemprop="name">{{ bombero.nombre }} {{ bombero.apellido }}</h3>
+                <p itemprop="jobTitle">{{ bombero.cargo }}</p>
+                <p itemprop="description">Miembro del equipo de bomberos de la Primera Compañía de Bomberos de San Javier de Loncomilla</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

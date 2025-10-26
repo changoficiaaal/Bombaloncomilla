@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio - Bomba Loncomilla{% endblock %}
+
+{% block content %}
+<!-- Banner completo -->
+<div class="banner" role="region" aria-label="Carrusel de imágenes">
+    <div class="banner-slides">
+        <img src="{{ url_for('static', path='images/banner1.jpg') }}" alt="Banner 1" class="banner-img active" id="slide1" loading="lazy">
+        <img src="{{ url_for('static', path='images/banner2.jpg') }}" alt="Banner 2" class="banner-img" id="slide2" loading="lazy">
+        <img src="{{ url_for('static', path='images/banner3.jpg') }}" alt="Banner 3" class="banner-img" id="slide3" loading="lazy">
+    </div>
+    <div class="banner-controls" role="region" aria-label="Controles del carrusel">
+        <div class="banner-dots">
+            <span class="dot active" onclick="currentSlide(1)" aria-label="Ir a la primera imagen"></span>
+            <span class="dot" onclick="currentSlide(2)" aria-label="Ir a la segunda imagen"></span>
+            <span class="dot" onclick="currentSlide(3)" aria-label="Ir a la tercera imagen"></span>
+        </div>
+    </div>
+</div>
+
+<div class="seccion-noticias">
+    <h2>Últimas noticias</h2>
+    <div class="noticias-container">
+        {% for noticia in noticias %}
+        <div class="noticia-card" itemscope itemtype="https://schema.org/NewsArticle">
+            <!-- Mostrar primera imagen si existe -->
+            {% if noticia.imagenes_urls and noticia.imagenes_urls != "[]" and noticia.imagenes_urls != "" %}
+                {% set primera_imagen = noticia.imagenes_urls.split(',')[0].replace('[', '').replace(']', '').replace('"', '') %}
+                {% if primera_imagen %}
+                    {% if primera_imagen.startswith('uploads/') %}
+                        <img src="/{{ primera_imagen }}" alt="{{ noticia.titulo }}" itemprop="image" loading="lazy" />
+                    {% else %}
+                        <img src="{{ primera_imagen }}" alt="{{ noticia.titulo }}" itemprop="image" loading="lazy" />
+                    {% endif %}
+                {% endif %}
+            {% endif %}
+            <div class="info">
+                <h3 itemprop="headline">{{ noticia.titulo }}</h3>
+                <p><time datetime="{{ noticia.fecha.isoformat() }}" itemprop="datePublished">{{ noticia.fecha.strftime('%d/%m/%Y') }}</time></p>
+                <p itemprop="description">{{ noticia.descripcion_breve }}</p>
+                <a href="/noticia/{{ noticia.id }}" class="btn" itemprop="url">Leer más</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

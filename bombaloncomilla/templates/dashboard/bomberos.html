@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Gestionar Bomberos - Bomba Loncomilla{% endblock %}
+
+{% block content %}
+<div class="seccion-noticias">
+    <h2>Gestionar Bomberos</h2>
+    <p>Lista de bomberos registrados</p>
+    
+    <div class="noticias-container">
+        {% for bombero in bomberos %}
+        <div class="noticia-card" itemscope itemtype="https://schema.org/Person">
+            {% if bombero.foto_url %}
+                <img src="/{{ bombero.foto_url }}" alt="{{ bombero.nombre }}" itemprop="image" loading="lazy" />
+            {% else %}
+                <img src="/static/images/default.jpg" alt="Bombero" itemprop="image" loading="lazy" />
+            {% endif %}
+            <div class="info">
+                <h3 itemprop="name">{{ bombero.nombre }} {{ bombero.apellido }}</h3>
+                <p itemprop="jobTitle">{{ bombero.cargo }}</p>
+                <div class="acciones">
+                    <a href="/dashboard/bomberos/edit/{{ bombero.id }}" class="btn btn-primary">Editar</a>
+                    <form action="/dashboard/bomberos/delete/{{ bombero.id }}" method="post" style="display: inline;" aria-label="Eliminar bombero">
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('¿Estás seguro de eliminar este bombero?')" aria-label="Eliminar bombero">Eliminar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <a href="/dashboard/bomberos/create" class="btn btn-primary">Registrar Nuevo Bombero</a>
+</div>
+{% endblock %}

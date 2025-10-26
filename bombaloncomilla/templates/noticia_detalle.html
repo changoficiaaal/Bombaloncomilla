@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Detalle Noticia - Bomba Loncomilla{% endblock %}
+
+{% block content %}
+<div class="seccion-noticias" itemscope itemtype="https://schema.org/NewsArticle">
+    <h2 itemprop="headline">{{ noticia.titulo }}</h2>
+    <p><strong>Fecha:</strong> <time datetime="{{ noticia.fecha.isoformat() }}" itemprop="datePublished">{{ noticia.fecha.strftime('%d/%m/%Y') }}</time></p>
+    
+    <!-- Galería de imágenes -->
+    {% if noticia.imagenes_urls and noticia.imagenes_urls != "[]" and noticia.imagenes_urls != "" %}
+        {% set imagenes_sin_corchetes = noticia.imagenes_urls.replace('[', '').replace(']', '') %}
+        {% set imagenes_lista = imagenes_sin_corchetes.split('","') %}
+        {% for imagen in imagenes_lista %}
+            {% set imagen_limpia = imagen.replace('"', '').strip() %}
+            {% if imagen_limpia %}
+                <div class="imagen-galeria">
+                    {% if imagen_limpia.startswith('uploads/') %}
+                        <img src="/{{ imagen_limpia }}" alt="{{ noticia.titulo }}" itemprop="image" loading="lazy" />
+                    {% else %}
+                        <img src="{{ imagen_limpia }}" alt="{{ noticia.titulo }}" itemprop="image" loading="lazy" />
+                    {% endif %}
+                </div>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+    
+    <div itemprop="articleBody">
+        <p>{{ noticia.descripcion_completa }}</p>
+    </div>
+    <a href="/noticias" class="btn">Volver a Noticias</a>
+</div>
+
+{% block extra_css %}
+<style>
+.imagen-galeria {
+    margin: 1rem 0;
+    text-align: center;
+}
+
+.imagen-galeria img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.imagen-galeria img:hover {
+    transform: scale(1.05);
+}
+
+/* Estilos para responsive */
+@media (max-width: 768px) {
+    .imagen-galeria img {
+        max-width: 90%;
+    }
+}
+</style>
+{% endblock %}
+{% endblock %}

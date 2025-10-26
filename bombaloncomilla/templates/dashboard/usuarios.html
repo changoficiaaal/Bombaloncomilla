@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Registrar Usuarios - Bomba Loncomilla{% endblock %}
+
+{% block content %}
+<div class="seccion-noticias">
+    <h2>Registrar Usuarios</h2>
+    <p>Crear nuevos usuarios para el sistema</p>
+    
+    <form action="/dashboard/usuarios/create" method="POST">
+        <input type="text" name="username" placeholder="Nombre de usuario" required style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border-radius: 5px; border: 1px solid #ccc;" /><br><br>
+        <input type="password" name="password" placeholder="Contraseña" required style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border-radius: 5px; border: 1px solid #ccc;" /><br><br>
+        <input type="checkbox" name="is_admin" value="true" style="margin-right: 0.5rem;"> Admin<br><br>
+        <button type="submit" class="btn btn-primary">Crear Usuario</button>
+    </form>
+    
+    <h3 style="margin-top: 2rem;">Usuarios Registrados</h3>
+    <div class="noticias-container">
+        <!-- Esta sección se llenará con usuarios desde el backend -->
+    </div>
+</div>
+{% endblock %}

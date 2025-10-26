@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Gestionar RFID - Bomba Loncomilla{% endblock %}
+
+{% block content %}
+<div class="seccion-noticias">
+    <h2>Gestionar RFID</h2>
+    <p>Lista de tarjetas RFID registradas</p>
+    
+    <div class="noticias-container">
+        {% for rfid in rfids %}
+        <div class="noticia-card">
+            <img src="/static/images/rfid.png" alt="RFID" />
+            <div class="info">
+                <h3>{{ rfid.codigo }}</h3>
+                <p>{{ rfid.nombre }}</p>
+                <div class="acciones">
+                    <a href="/dashboard/rfid/edit/{{ rfid.id }}" class="btn btn-primary">Editar</a>
+                    <!-- Formulario de eliminación con POST -->
+                    <form action="/dashboard/rfid/delete/{{ rfid.id }}" method="post" style="display: inline;">
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('¿Estás seguro de eliminar esta tarjeta RFID?')">Eliminar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <a href="/dashboard/rfid/create" class="btn btn-primary">Registrar Nueva Tarjeta RFID</a>
+</div>
+{% endblock %}

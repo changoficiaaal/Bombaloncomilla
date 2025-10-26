@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Gestionar Noticias - Bomba Loncomilla{% endblock %}
+
+{% block content %}
+<div class="seccion-noticias">
+    <h2>Gestionar Noticias</h2>
+    <a href="/api/noticias/add" class="btn">Agregar Noticia</a>
+    <table>
+        <thead>
+            <tr>
+                <th>Título</th>
+                <th>Fecha</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for noticia in noticias %}
+            <tr>
+                <td>{{ noticia.titulo }}</td>
+                <td>{{ noticia.fecha }}</td>
+                <td>
+                    <a href="/api/noticias/delete/{{ noticia.id }}">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Iniciar Sesión - Bomba Loncomilla{% endblock %}
+
+{% block content %}
+<div class="seccion-noticias">
+    <h2>Iniciar Sesión</h2>
+    <form action="/token" method="POST" aria-label="Formulario de inicio de sesión">
+        <input type="text" name="username" placeholder="Usuario" required style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border-radius: 5px; border: 1px solid #ccc;" aria-label="Nombre de usuario"/><br><br>
+        <input type="password" name="password" placeholder="Contraseña" required style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border-radius: 5px; border: 1px solid #ccc;" aria-label="Contraseña"/><br><br>
+        <button type="submit" class="btn" style="width: 100%;">Iniciar sesión</button>
+    </form>
+</div>
+{% endblock %}

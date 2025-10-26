@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Gestionar Noticias - Bomba Loncomilla{% endblock %}
+
+{% block content %}
+<div class="seccion-noticias">
+    <h2>Gestionar Noticias</h2>
+    <p>Lista de noticias disponibles</p>
+    
+    <div class="noticias-container">
+        {% for noticia in noticias %}
+        <div class="noticia-card" itemscope itemtype="https://schema.org/NewsArticle">
+            <!-- Mostrar primera imagen si existe -->
+            {% if noticia.imagenes_urls and noticia.imagenes_urls != "[]" and noticia.imagenes_urls != "" %}
+                {% set primera_imagen = noticia.imagenes_urls.split(',')[0].replace('[', '').replace(']', '').replace('"', '') %}
+                {% if primera_imagen %}
+                    {% if primera_imagen.startswith('uploads/') %}
+                        <img src="/{{ primera_imagen }}" alt="Noticia" itemprop="image" loading="lazy" />
+                    {% else %}
+                        <img src="{{ primera_imagen }}" alt="Noticia" itemprop="image" loading="lazy" />
+                    {% endif %}
+                {% endif %}
+            {% endif %}
+            <div class="info">
+                <h3 itemprop="headline">{{ noticia.titulo }}</h3>
+                <p><time datetime="{{ noticia.fecha.isoformat() }}" itemprop="datePublished">{{ noticia.fecha.strftime('%d/%m/%Y') }}</time></p>
+                <p itemprop="description">{{ noticia.descripcion_breve }}</p>
+                <div class="acciones">
+                    <a href="/dashboard/noticias/edit/{{ noticia.id }}" class="btn btn-primary">Editar</a>
+                    <form action="/dashboard/noticias/delete/{{ noticia.id }}" method="post" style="display: inline;" aria-label="Eliminar noticia">
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('¿Estás seguro de eliminar esta noticia?')" aria-label="Eliminar noticia">Eliminar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <a href="/dashboard/noticias/create" class="btn btn-primary">Crear Nueva Noticia</a>
+</div>
+{% endblock %}

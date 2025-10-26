@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Crear Documento - Bomba Loncomilla{% endblock %}
+
+{% block content %}
+<div class="seccion-noticias">
+    <h2>Crear Nuevo Documento</h2>
+    
+    <form action="/dashboard/documentos/create" method="POST" enctype="multipart/form-data" aria-label="Formulario de creación de documento">
+        <input type="text" name="titulo" placeholder="Título del documento" required style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border-radius: 5px; border: 1px solid #ccc;" aria-label="Título del documento"/><br><br>
+        
+        <textarea name="descripcion" placeholder="Descripción" required style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border-radius: 5px; border: 1px solid #ccc; height: 150px;" aria-label="Descripción del documento"></textarea><br><br>
+        
+        <input type="date" name="fecha" required style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border-radius: 5px; border: 1px solid #ccc;" aria-label="Fecha del documento"/><br><br>
+        
+        <div class="imagen-container">
+            <h3>Archivo PDF</h3>
+            <input type="file" name="archivo_pdf" accept=".pdf" style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border-radius: 5px; border: 1px solid #ccc;" aria-label="Archivo PDF"/><br><br>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Crear Documento</button>
+        <a href="/dashboard/documentos" class="btn btn-danger">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

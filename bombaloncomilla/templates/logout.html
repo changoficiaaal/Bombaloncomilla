@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Cerrar Sesión - Bomba Loncomilla{% endblock %}
+
+{% block content %}
+<div class="seccion-noticias">
+    <h2>Cerrando Sesión</h2>
+    <p>Redirigiendo...</p>
+</div>
+
+<script>
+// Eliminar cookie y redirigir
+document.cookie = "access_token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+window.location.href = "/login";
+</script>
+{% endblock %}

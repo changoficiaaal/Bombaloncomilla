@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Registrar Bombero - Bomba Loncomilla{% endblock %}
+
+{% block content %}
+<div class="seccion-noticias">
+    <h2>Registrar Nuevo Bombero</h2>
+    
+    <form action="/dashboard/bomberos/create" method="POST" enctype="multipart/form-data" aria-label="Formulario de registro de bombero">
+        <input type="text" name="nombre" placeholder="Nombre" required style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border-radius: 5px; border: 1px solid #ccc;" aria-label="Nombre del bombero"/><br><br>
+        
+        <input type="text" name="apellido" placeholder="Apellido" required style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border-radius: 5px; border: 1px solid #ccc;" aria-label="Apellido del bombero"/><br><br>
+        
+        <input type="text" name="cargo" placeholder="Cargo" required style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border-radius: 5px; border: 1px solid #ccc;" aria-label="Cargo del bombero"/><br><br>
+        
+        <input type="number" name="orden" placeholder="Orden (1-10)" required style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border-radius: 5px; border: 1px solid #ccc;" aria-label="Orden del bombero"/><br><br>
+        
+        <div class="imagen-container">
+            <h3>Foto del Bombero</h3>
+            <input type="file" name="foto_url" accept="image/*" style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border-radius: 5px; border: 1px solid #ccc;" aria-label="Foto del bombero"/><br><br>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Registrar Bombero</button>
+        <a href="/dashboard/bomberos" class="btn btn-danger">Cancelar</a>
+    </form>
+</div>
+{% endblock %}
